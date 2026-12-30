@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="hikashoppayment" method="upgrade">
+	<name>plg_hikashoppayment_turmite</name>
+	<version>1.0.0</version>
+	<creationDate>2027-01</creationDate>
+	<author>Turmite</author>
+	<authorEmail>contact@turmite.com</authorEmail>
+	<authorUrl>https://turmite.com</authorUrl>
+	<copyright>(C) 2026 Turmite</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<description>PLG_HIKASHOPPAYMENT_TURMITE_DESCRIPTION</description>
+	<files>
+		<filename plugin="turmite">turmite.php</filename>
+		<filename>turmite_end.php</filename>
+		<filename>LICENSE.txt</filename>
+		<folder>src</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_hikashoppayment_turmite.ini</language>
+		<language tag="en-GB">en-GB/plg_hikashoppayment_turmite.sys.ini</language>
+	</languages>
+	<updateservers>
+		<server type="extension" name="Turmite">https://raw.githubusercontent.com/loruorg/turmite-joomla/main/updates/pkg_turmite.xml</server>
+	</updateservers>
+	<config>
+		<fields name="params" addfieldpath="/components/com_hikashop/fields">
+			<fieldset name="basic">
+				<field id="pluginoptions" name="pluginoptions" type="pluginoptions" label="PLG_HIKASHOPPAYMENT_TURMITE_METHODS" description="PLG_HIKASHOPPAYMENT_TURMITE_METHODS_DESC" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>

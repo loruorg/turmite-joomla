@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="library" method="upgrade">
+	<name>LIB_TURMITE</name>
+	<libraryname>turmite</libraryname>
+	<version>1.0.0</version>
+	<creationDate>2027-01</creationDate>
+	<author>Turmite</author>
+	<authorEmail>contact@turmite.com</authorEmail>
+	<authorUrl>https://turmite.com</authorUrl>
+	<copyright>(C) 2026 Turmite</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<description>LIB_TURMITE_DESCRIPTION</description>
+	<packager>Turmite</packager>
+	<packagerurl>https://turmite.com</packagerurl>
+	<namespace path="src">Turmite\Joomla</namespace>
+	<files>
+		<folder>language</folder>
+		<folder>sql</folder>
+		<folder>src</folder>
+		<filename>LICENSE.txt</filename>
+	</files>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+	<updateservers>
+		<server type="extension" name="Turmite">https://raw.githubusercontent.com/loruorg/turmite-joomla/main/updates/pkg_turmite.xml</server>
+	</updateservers>
+</extension>

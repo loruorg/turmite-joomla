@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<updates>
+	<update>
+		<name>Turmite Crypto Payments for HikaShop and VirtueMart</name>
+		<description>Take crypto payments in HikaShop or VirtueMart through your own Turmite server</description>
+		<element>pkg_turmite</element>
+		<type>package</type>
+		<version>1.0.0</version>
+		<infourl title="Turmite">https://github.com/loruorg/turmite-joomla/releases/tag/v1.0.0</infourl>
+		<downloads>
+			<downloadurl type="full" format="zip">https://github.com/loruorg/turmite-joomla/releases/download/v1.0.0/pkg_turmite.zip</downloadurl>
+		</downloads>
+		<tags>
+			<tag>stable</tag>
+		</tags>
+		<maintainer>Turmite</maintainer>
+		<maintainerurl>https://turmite.com</maintainerurl>
+		<targetplatform name="joomla" version="(5\.4|6\.)" />
+		<php_minimum>8.1</php_minimum>
+	</update>
+</updates>

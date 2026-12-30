@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="vmpayment" method="upgrade">
+	<name>plg_vmpayment_turmite</name>
+	<version>1.0.0</version>
+	<creationDate>2027-01</creationDate>
+	<author>Turmite</author>
+	<authorEmail>contact@turmite.com</authorEmail>
+	<authorUrl>https://turmite.com</authorUrl>
+	<copyright>(C) 2026 Turmite</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<description>PLG_VMPAYMENT_TURMITE_DESCRIPTION</description>
+	<files>
+		<filename plugin="turmite">turmite.php</filename>
+		<filename>LICENSE.txt</filename>
+		<folder>language</folder>
+		<folder>src</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/en-GB.plg_vmpayment_turmite.sys.ini</language>
+	</languages>
+	<updateservers>
+		<server type="extension" name="Turmite">https://raw.githubusercontent.com/loruorg/turmite-joomla/main/updates/pkg_turmite.xml</server>
+	</updateservers>
+	<vmconfig>
+		<fields name="params">
+			<fieldset name="payment" addfieldpath="/administrator/components/com_virtuemart/fields">
+				<field name="checkConditionsCore" value="1" default="1" type="hidden" />
+				<field name="url" type="text" size="50" default="" label="PLG_VMPAYMENT_TURMITE_URL" description="PLG_VMPAYMENT_TURMITE_URL_DESC" />
+				<field name="api_key" type="password" size="50" default="" autocomplete="new-password" label="PLG_VMPAYMENT_TURMITE_API_KEY" description="PLG_VMPAYMENT_TURMITE_API_KEY_DESC" />
+				<field name="ipn_secret" type="password" size="50" default="" autocomplete="new-password" label="PLG_VMPAYMENT_TURMITE_IPN_SECRET" description="PLG_VMPAYMENT_TURMITE_IPN_SECRET_DESC" />
+				<field name="payment_currency" type="vmacceptedcurrency" default="" label="PLG_VMPAYMENT_TURMITE_CURRENCY" description="PLG_VMPAYMENT_TURMITE_CURRENCY_DESC" />
+				<field name="status_paid" type="vmorderstate" default="C" label="PLG_VMPAYMENT_TURMITE_STATUS_PAID" description="PLG_VMPAYMENT_TURMITE_STATUS_PAID_DESC" />
+				<field name="status_hold" type="vmorderstate" default="P" label="PLG_VMPAYMENT_TURMITE_STATUS_HOLD" description="PLG_VMPAYMENT_TURMITE_STATUS_HOLD_DESC" />
+				<field name="status_canceled" type="vmorderstate" default="X" label="PLG_VMPAYMENT_TURMITE_STATUS_CANCELED" description="PLG_VMPAYMENT_TURMITE_STATUS_CANCELED_DESC" />
+				<field name="status_refunded" type="vmorderstate" default="R" label="PLG_VMPAYMENT_TURMITE_STATUS_REFUNDED" description="PLG_VMPAYMENT_TURMITE_STATUS_REFUNDED_DESC" />
+			</fieldset>
+			<fieldset name="fee">
+				<field name="cost_per_transaction" type="text" default="" label="PLG_VMPAYMENT_TURMITE_COST_PER_TRANSACTION" description="PLG_VMPAYMENT_TURMITE_COST_PER_TRANSACTION_DESC" />
+				<field name="cost_min_transaction" type="text" default="" label="PLG_VMPAYMENT_TURMITE_COST_MIN_TRANSACTION" description="PLG_VMPAYMENT_TURMITE_COST_MIN_TRANSACTION_DESC" />
+				<field name="cost_percent_total" type="text" default="" label="PLG_VMPAYMENT_TURMITE_COST_PERCENT_TOTAL" description="PLG_VMPAYMENT_TURMITE_COST_PERCENT_TOTAL_DESC" />
+				<field name="tax_id" type="vmtaxes" default="" label="PLG_VMPAYMENT_TURMITE_TAX" description="PLG_VMPAYMENT_TURMITE_TAX_DESC" />
+			</fieldset>
+		</fields>
+	</vmconfig>
+</extension>

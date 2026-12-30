@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+	<name>PKG_TURMITE</name>
+	<packagename>turmite</packagename>
+	<version>1.0.0</version>
+	<creationDate>2027-01</creationDate>
+	<author>Turmite</author>
+	<authorEmail>contact@turmite.com</authorEmail>
+	<authorUrl>https://turmite.com</authorUrl>
+	<copyright>(C) 2026 Turmite</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<description>PKG_TURMITE_DESCRIPTION</description>
+	<packager>Turmite</packager>
+	<packagerurl>https://turmite.com/docs/joomla/</packagerurl>
+	<url>https://turmite.com/docs/joomla/</url>
+	<scriptfile>script.php</scriptfile>
+	<blockChildUninstall>true</blockChildUninstall>
+	<files folder="packages">
+		<file type="library" id="turmite">lib_turmite.zip</file>
+		<file type="plugin" id="turmite" group="hikashoppayment">plg_hikashoppayment_turmite.zip</file>
+		<file type="plugin" id="turmite" group="vmpayment">plg_vmpayment_turmite.zip</file>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/pkg_turmite.sys.ini</language>
+	</languages>
+	<updateservers>
+		<server type="extension" name="Turmite">https://raw.githubusercontent.com/loruorg/turmite-joomla/main/updates/pkg_turmite.xml</server>
+	</updateservers>
+</extension>

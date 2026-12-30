@@ -1,0 +1,127 @@
+<?php
+
+/**
+ * @package    Turmite
+ * @copyright  (C) 2026 Turmite <https://turmite.com>
+ * @license    GNU General Public License version 2 or later; see LICENSE.txt
+ */
+
+namespace Turmite\Joomla;
+
+\defined('_JEXEC') or die;
+
+/**
+ * Decides what a payment update changes on an order. It has no side effects.
+ */
+final class Decision
+{
+    public const NONE   = 'none';
+    public const PAY    = 'pay';
+    public const HOLD   = 'hold';
+    public const CANCEL = 'cancel';
+    public const FAIL   = 'fail';
+    public const REFUND = 'refund';
+
+    public const STATE_WAITING = 'waiting';
+    public const STATE_HOLD    = 'hold';
+    public const STATE_OTHER   = 'other';
+
+    /**
+     * @param string   $action   One of the action constants
+     * @param string   $note     Why, for the merchant: mismatch, double, more, older, late, partial or empty
+     * @param string[] $mismatch Fields of the update that do not agree with the order
+     */
+    private function __construct(
+        public readonly string $action,
+        public readonly string $note = '',
+        public readonly array $mismatch = [],
+    ) {
+    }
+
+    /**
+     * @param string[]              $invoiceIds Turmite invoices of the order
+     * @param string                $state      One of the state constants
+     * @param bool                  $wasPaid    The order is paid, or was paid at one time
+     * @param bool                  $paidByThis This payment paid the order
+     * @param array<string, string> $seen       Latest update time of each payment of the order, by payment ID
+     */
+    public static function make(
+        Payment $payment,
+        string $amount,
+        string $currency,
+        array $invoiceIds,
+        string $state,
+        bool $wasPaid,
+        bool $paidByThis,
+        array $seen,
+    ): self {
+        $mismatch = [];
+
+        if (!\in_array($payment->invoiceId, $invoiceIds, true)) {
+            $mismatch[] = 'invoice_id';
+        }
+
+        if ($payment->priceCurrency !== strtoupper($currency)) {
+            $mismatch[] = 'price_currency';
+        }
+
+        if ($payment->priceAmount === '' || $payment->priceAmount !== Payment::decimal($amount)) {
+            $mismatch[] = 'price_amount';
+        }
+
+        if ($mismatch) {
+            return new self($wasPaid || $state === self::STATE_HOLD ? self::NONE : self::HOLD, 'mismatch', $mismatch);
+        }
+
+        if (\in_array($payment->status, ['waiting', 'confirming', 'confirmed'], true)) {
+            return new self(self::NONE);
+        }
+
+        // Turmite repeats a failed update for two days, so an old status can arrive after a newer one.
+        if (isset($seen[$payment->id]) && strcmp($payment->updated, $seen[$payment->id]) < 0) {
+            return new self(self::NONE, 'late');
+        }
+
+        if ($payment->status === 'finished') {
+            return $wasPaid ? new self(self::NONE, $paidByThis ? 'more' : 'double') : new self(self::PAY);
+        }
+
+        if ($payment->status === 'refunded' && $wasPaid) {
+            return new self($paidByThis ? self::REFUND : self::NONE);
+        }
+
+        // The customer can change the coin, which makes a new payment. The old one then expires.
+        foreach (array_keys($seen) as $id) {
+            if (self::compareIds((string) $id, $payment->id) > 0) {
+                return new self(self::NONE, 'older');
+            }
+        }
+
+        return match (true) {
+            $payment->status === 'partially_paid' && !$wasPaid
+                => new self($state === self::STATE_HOLD ? self::NONE : self::HOLD, 'partial'),
+            $payment->status === 'refunded' && $state === self::STATE_HOLD  => new self(self::REFUND),
+            $payment->status === 'expired' && $state === self::STATE_WAITING => new self(self::CANCEL),
+            $payment->status === 'failed' && $state === self::STATE_WAITING  => new self(self::FAIL),
+            default => new self(self::NONE),
+        };
+    }
+
+    /**
+     * Restores the decision of a saved event.
+     *
+     * @param array<string, string> $event Row of the events table
+     */
+    public static function fromEvent(array $event): self
+    {
+        return new self($event['action'], $event['note'], array_filter(explode(', ', $event['mismatch'])));
+    }
+
+    /**
+     * Compares two decimal IDs that can be larger than an integer.
+     */
+    private static function compareIds(string $a, string $b): int
+    {
+        return \strlen($a) <=> \strlen($b) ?: strcmp($a, $b);
+    }
+}
