@@ -69,7 +69,7 @@ class plgHikashoppaymentTurmite extends hikashopPaymentPlugin
     {
         $isSet = !empty($element->$paramsType->$key);
 
-        return '<input type="password" autocomplete="new-password" id="data_' . $type . '_' . $paramsType . '_' . $key . '"'
+        return '<input type="password" class="form-control" autocomplete="new-password" id="data_' . $type . '_' . $paramsType . '_' . $key . '"'
             . ' name="data[' . $type . '][' . $paramsType . '][' . $key . ']" value=""'
             . ($isSet ? ' placeholder="' . Text::_('PLG_HIKASHOPPAYMENT_TURMITE_SAVED') . '"' : '') . '>';
     }
