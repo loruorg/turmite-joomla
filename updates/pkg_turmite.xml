@@ -5,6 +5,7 @@
 		<description>Take crypto payments in HikaShop or VirtueMart through your own Turmite server</description>
 		<element>pkg_turmite</element>
 		<type>package</type>
+		<client>site</client>
 		<version>1.0.0</version>
 		<infourl title="Turmite">https://github.com/loruorg/turmite-joomla/releases/tag/v1.0.0</infourl>
 		<downloads>

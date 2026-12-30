@@ -231,7 +231,7 @@ class plgVmPaymentTurmite extends vmPSPlugin
 
     private function getGateway(object $method, VirtuemartShop $shop): Gateway
     {
-        return new Gateway($shop, (string) $method->url, (string) $method->api_key, (string) $method->ipn_secret);
+        return new Gateway($shop, trim((string) $method->url), trim((string) $method->api_key), trim((string) $method->ipn_secret));
     }
 
     /**
