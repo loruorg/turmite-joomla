@@ -17,8 +17,8 @@ The plugins hold no keys and no funds. They send requests only to your Turmite s
 1. Download `pkg_turmite.zip` from the [latest release](https://github.com/loruorg/turmite-joomla/releases).
 2. In the Joomla administration, open System > Install > Extensions, and upload the zip. It installs one payment plugin for each shop and turns them on.
 3. Add the payment method:
-   - HikaShop: Components > HikaShop > System > Payment methods > New > Turmite Crypto Payments for HikaShop
-   - VirtueMart: Components > VirtueMart > Payment Methods > New. Select "Turmite Crypto Payments for VirtueMart", save, and open the Configuration tab
+   - HikaShop: Components > HikaShop > System > Payment methods > New > Turmite for HikaShop
+   - VirtueMart: Components > VirtueMart > Payment Methods > New. Select "Turmite for VirtueMart", save, and open the Configuration tab
 4. Fill in the settings and publish the payment method.
 
 ## Settings

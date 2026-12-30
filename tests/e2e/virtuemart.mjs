@@ -29,7 +29,7 @@ export default function virtuemart({ site, sql, open, admin, env, shot, assert, 
       await page.goto(`${site}/administrator/index.php?option=com_virtuemart&view=paymentmethod&task=add`);
       await page.fill('#payment_name', 'Crypto');
       await page.locator('#payment_jplugin_id').evaluate((select) => {
-        select.value = [...select.options].find((option) => option.text.includes('Turmite Crypto Payments for VirtueMart')).value;
+        select.value = [...select.options].find((option) => option.text.includes('Turmite for VirtueMart')).value;
       });
       await page.locator('#published0').check({ force: true });
       await save();

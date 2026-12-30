@@ -45,7 +45,7 @@ export default function hikashop({ site, sql, open, admin, env, shot, assert }) 
       };
       for (const [name, value] of Object.entries(values)) await o.page.fill(`#${name}`, value);
       await o.page.click('#hikashop_register_form_button');
-      await o.page.locator('#register_email').waitFor({ state: 'detached' });
+      await o.page.getByText('69001 Lyon').waitFor();
       await o.page.locator('input[id*=turmite]').first().waitFor();
     },
     async confirm(o) {

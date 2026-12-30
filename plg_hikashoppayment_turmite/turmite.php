@@ -132,7 +132,7 @@ class plgHikashoppaymentTurmite extends hikashopPaymentPlugin
             $id = (int) $order->order_id;
             $this->modifyOrder($id, $this->payment_params->invalid_status, ['data' => Text::_('PLG_HIKASHOPPAYMENT_TURMITE_NO_INVOICE')], null);
             $this->app->enqueueMessage(Text::_('PLG_HIKASHOPPAYMENT_TURMITE_START_FAILED'), 'error');
-            $this->app->redirect(hikashop_completeLink('checkout' . (empty($GLOBALS['Itemid']) ? '' : '&Itemid=' . (int) $GLOBALS['Itemid']), false, true));
+            $this->app->redirect(hikashop_completeLink('checkout&Itemid=' . $this->app->getInput()->getInt('Itemid', 0), false, true));
         }
 
         $this->showPage('end');

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="package" method="upgrade">
-	<name>Turmite Crypto Payments for HikaShop and VirtueMart</name>
+	<name>Turmite for HikaShop and VirtueMart</name>
 	<packagename>turmite</packagename>
 	<version>1.0.0</version>
 	<creationDate>2027-01</creationDate>

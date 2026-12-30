@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <updates>
 	<update>
-		<name>Turmite Crypto Payments for HikaShop and VirtueMart</name>
+		<name>Turmite for HikaShop and VirtueMart</name>
 		<description>Take crypto payments in HikaShop or VirtueMart through your own Turmite server</description>
 		<element>pkg_turmite</element>
 		<type>package</type>
