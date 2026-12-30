@@ -100,29 +100,34 @@ final class VirtuemartShop implements ShopInterface
         $escape = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES);
         $html   = '<table class="adminlist table"><thead><tr>';
 
-        foreach (['TIME', 'PAYMENT', 'STATUS', 'RECEIVED', 'TRANSACTION', 'NOTE'] as $column) {
+        foreach (['TIME', 'PAYMENT', 'STATUS', 'RECEIVED'] as $column) {
             $html .= '<th>' . vmText::_('PLG_VMPAYMENT_TURMITE_COLUMN_' . $column) . '</th>';
         }
 
         $html .= '</tr></thead><tbody>';
 
         foreach ($events as $event) {
-            $note  = $event['note'] === '' ? '' : Text::_('LIB_TURMITE_NOTE_' . strtoupper($event['note']));
             $cells = [
                 HTMLHelper::_('date', $event['created'], 'Y-m-d H:i:s'),
                 $event['payment_id'],
                 $event['status'],
                 vmText::sprintf('PLG_VMPAYMENT_TURMITE_RECEIVED_OF', $event['received'], $event['pay_amount'], strtoupper($event['pay_currency'])),
-                $event['transaction_hash'],
-                $event['mismatch'] === '' ? $note : $note . ' (' . $event['mismatch'] . ')',
             ];
-            // Without a break, a transaction hash is wider than the page.
-            $cell  = '<td style="overflow-wrap: anywhere">';
-            $html .= "<tr>$cell" . implode("</td>$cell", array_map($escape, $cells)) . '</td></tr>';
+            $html .= '<tr><td>' . implode('</td><td>', array_map($escape, $cells)) . '</td></tr>';
+            $lines = array_filter([
+                $event['transaction_hash'] === '' ? '' : vmText::sprintf('PLG_VMPAYMENT_TURMITE_TRANSACTION', $event['transaction_hash']),
+                $event['note'] === '' ? '' : Text::_('LIB_TURMITE_NOTE_' . strtoupper($event['note'])),
+                $event['mismatch'] === '' ? '' : '(' . $event['mismatch'] . ')',
+            ]);
+
+            // The box is too narrow for more columns, and a transaction hash has no place to break.
+            if ($lines) {
+                $html .= '<tr><td colspan="4" style="overflow-wrap: anywhere">' . $escape(implode(' ', $lines)) . '</td></tr>';
+            }
         }
 
         if (!$events) {
-            $html .= '<tr><td colspan="6">' . vmText::_('PLG_VMPAYMENT_TURMITE_NO_EVENTS') . '</td></tr>';
+            $html .= '<tr><td colspan="4">' . vmText::_('PLG_VMPAYMENT_TURMITE_NO_EVENTS') . '</td></tr>';
         }
 
         return $html . '</tbody></table>';

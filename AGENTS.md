@@ -31,5 +31,5 @@ Package `pkg_turmite` with a library and two payment plugins: HikaShop 6 (Joomla
 
 1. Set the version in the four manifests (`pkg_turmite.xml`, `lib_turmite/turmite.xml`, `plg_*/turmite.xml`). Push to `main` and wait for CI.
 2. `git tag v1.2.3 && git push origin v1.2.3`. The release workflow attaches `pkg_turmite.zip` to the GitHub release.
-3. Set the version, the `infourl` and the `downloadurl` in `updates/pkg_turmite.xml` and push. Joomla sites read this file from `main`, so change it only after the release exists.
+3. Set the version, the `infourl` and the `downloadurl` in `updates/pkg_turmite.xml`, add `<sha256>` with the checksum of the released zip, and push. Joomla sites read this file from `main`, so change it only after the release exists.
 4. Upload the zip to the listing in the Joomla Extensions Directory.
