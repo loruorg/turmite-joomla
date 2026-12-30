@@ -63,7 +63,8 @@ export default function virtuemart({ site, sql, open, admin, env, shot, assert, 
         }, value);
       }
       await o.page.getByRole('button', { name: 'Register And Checkout' }).click();
-      await o.page.waitForURL(/view=cart|\/cart/);
+      await o.page.getByText('Registration Complete!').waitFor();
+      await o.page.goto(`${site}/index.php?option=com_virtuemart&view=cart`);
       const methods = o.page.locator('input[name=virtuemart_paymentmethod_id]');
       await methods.first().waitFor({ state: 'attached' });
     },
@@ -94,6 +95,7 @@ export default function virtuemart({ site, sql, open, admin, env, shot, assert, 
     repairSettings: () => params('xx_', 'tm_'),
     clearUrl: () => params('localhost', 'localhost?'),
     restoreUrl: () => params('localhost?', 'localhost'),
-    offlineStatus: 503,
+    // 144 is the US dollar, 0 the currency of the shop.
+    setCurrency: (dollar) => params(`payment_currency="${dollar ? 0 : 144}"`, `payment_currency="${dollar ? 144 : 0}"`),
   };
 }

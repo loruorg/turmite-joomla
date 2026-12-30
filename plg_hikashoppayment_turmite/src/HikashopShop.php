@@ -8,6 +8,7 @@
 
 \defined('_JEXEC') or die;
 
+use Joomla\CMS\Language\Text;
 use Turmite\Joomla\Decision;
 use Turmite\Joomla\Order;
 use Turmite\Joomla\Payment;
@@ -79,6 +80,11 @@ final class HikashopShop implements ShopInterface
             Decision::REFUND => $this->params->refunded_status,
             default          => null,
         };
+
+        if ($payment->transactionHash !== '') {
+            $note .= ' ' . Text::sprintf('PLG_HIKASHOPPAYMENT_TURMITE_TRANSACTION', $payment->transactionHash);
+        }
+
         $history = ['data' => $note, 'notified' => \in_array($decision->action, [Decision::PAY, Decision::REFUND], true)];
         $data    = $decision->action === Decision::PAY ? (object) ['turmite_payment_id' => $payment->id] : null;
         $id      = $order->id;

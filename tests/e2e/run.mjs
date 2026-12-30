@@ -42,7 +42,11 @@ async function until(read, want, what) {
 }
 
 const browser = await chromium.launch();
-const text = (page) => page.locator('body').innerText();
+async function text(page) {
+  const body = await page.locator('body').innerText();
+  assert(!/(LIB|PLG|PKG)_\w*TURMITE\w*/.test(body), `the page has a text without a translation: ${/(LIB|PLG|PKG)_\w*TURMITE\w*/.exec(body)}`);
+  return body;
+}
 const shot = (page, file) => shots && page.screenshot({ path: join(shots, `${name}-${file}.png`), fullPage: true });
 async function open(width = 1280, height = 900) {
   const context = await browser.newContext({ viewport: { width, height }, locale: 'en-US' });
@@ -259,6 +263,20 @@ const tests = {
     }
   },
 
+  async 'setting: another payment currency'(o) {
+    if (!shop.setCurrency) return;
+    shop.setCurrency(true);
+    try {
+      await order(o);
+      equal(o.currency, 'usd', 'currency');
+      equal(sql(`select currency from jos_turmite_invoices where order_id=${o.id}`), 'USD', 'currency of the invoice');
+      testbed('pay', o.id);
+      await until(() => shop.status(o), paid, 'status');
+    } finally {
+      shop.setCurrency(false);
+    }
+  },
+
   async 'setting: not configured'(o) {
     shop.clearUrl();
     try {
@@ -274,12 +292,8 @@ const tests = {
     const config = (value) => run('docker', ['exec', '-u', 'www-data', container, 'php', '/var/www/html/cli/joomla.php', 'config:set', `offline=${value}`, '-n']);
     config('true');
     try {
-      const status = await fetch(shop.ipnUrl(), { method: 'POST', body: '{}' }).then((r) => r.status);
-      equal(status, shop.offlineStatus ?? 401, 'answer without a signature');
-      if (!shop.offlineStatus) {
-        equal(await ipn(payment(o, 'finished')), 200, 'answer');
-        equal(shop.status(o), paid, 'status');
-      }
+      equal(await ipn(payment(o, 'finished')), 200, 'answer');
+      equal(shop.status(o), paid, 'status');
     } finally {
       config('false');
     }

@@ -275,10 +275,6 @@ final class Gateway
             strtoupper($payment->payCurrency)
         );
 
-        if ($payment->transactionHash !== '') {
-            $text .= ' ' . Text::sprintf('LIB_TURMITE_TRANSACTION', $payment->transactionHash);
-        }
-
         if ($decision->note !== '') {
             $text .= ' ' . Text::_('LIB_TURMITE_NOTE_' . strtoupper($decision->note));
         }

@@ -9,7 +9,6 @@
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Turmite\Joomla\ApiException;
@@ -74,7 +73,7 @@ class plgVmPaymentTurmite extends vmPSPlugin
         }
 
         $id = (int) $details->virtuemart_order_id;
-        static::getPaymentCurrency($method, $details->payment_currency_id);
+        static::getPaymentCurrency($method);
         $this->storePSPluginInternalData([
             'virtuemart_order_id'         => $id,
             'order_number'                => $details->order_number,
@@ -110,7 +109,7 @@ class plgVmPaymentTurmite extends vmPSPlugin
                 $base . '&task=pluginUserPaymentCancel' . $end
             );
         } catch (ApiException) {
-            $app->enqueueMessage(Text::_('PLG_VMPAYMENT_TURMITE_START_FAILED'), 'error');
+            $app->enqueueMessage(vmText::_('PLG_VMPAYMENT_TURMITE_START_FAILED'), 'error');
             $url = Route::_('index.php?option=com_virtuemart&view=cart', false);
         }
 
@@ -162,9 +161,9 @@ class plgVmPaymentTurmite extends vmPSPlugin
 
         $paymentResponse = '';
         $html            = '<h1>' . vmText::_('PLG_VMPAYMENT_TURMITE_TITLE_' . $text) . '</h1><p>' . vmText::_('PLG_VMPAYMENT_TURMITE_' . $text) . '</p><p>'
-            . ($url === null ? '' : '<a class="vm-button-correct" href="' . htmlspecialchars($url) . '">' . vmText::_('PLG_VMPAYMENT_TURMITE_OPEN') . '</a> ')
-            . '<a class="vm-button-correct" href="' . htmlspecialchars(Route::_($link, false)) . '">'
-            . vmText::_('COM_VIRTUEMART_ORDER_VIEW_ORDER') . '</a></p>';
+            . ($url === null ? '' : '<a class="btn btn-primary" href="' . htmlspecialchars($url) . '">' . vmText::_('PLG_VMPAYMENT_TURMITE_OPEN') . '</a> ')
+            . '<a class="btn btn-secondary" href="' . htmlspecialchars(Route::_($link, false)) . '">'
+            . vmText::_('PLG_VMPAYMENT_TURMITE_VIEW_ORDER') . '</a></p>';
 
         VirtueMartCart::getCart()->emptyCart();
 

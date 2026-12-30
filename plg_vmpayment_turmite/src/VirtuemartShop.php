@@ -9,9 +9,12 @@
 \defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Turmite\Joomla\Decision;
+use Turmite\Joomla\Gateway;
 use Turmite\Joomla\Order;
 use Turmite\Joomla\Payment;
 use Turmite\Joomla\ShopInterface;
@@ -92,6 +95,7 @@ final class VirtuemartShop implements ShopInterface
      */
     public function renderEvents(int $orderId): string
     {
+        Gateway::loadLanguage();
         $events = (new Store($this->db, $this->getKey()))->getEvents($orderId);
         $escape = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES);
         $html   = '<table class="adminlist table"><thead><tr>';
@@ -103,16 +107,18 @@ final class VirtuemartShop implements ShopInterface
         $html .= '</tr></thead><tbody>';
 
         foreach ($events as $event) {
-            $note  = $event['note'] === '' ? '' : vmText::_('LIB_TURMITE_NOTE_' . strtoupper($event['note']));
+            $note  = $event['note'] === '' ? '' : Text::_('LIB_TURMITE_NOTE_' . strtoupper($event['note']));
             $cells = [
-                Joomla\CMS\HTML\HTMLHelper::_('date', $event['created'], 'Y-m-d H:i:s'),
+                HTMLHelper::_('date', $event['created'], 'Y-m-d H:i:s'),
                 $event['payment_id'],
                 $event['status'],
                 vmText::sprintf('PLG_VMPAYMENT_TURMITE_RECEIVED_OF', $event['received'], $event['pay_amount'], strtoupper($event['pay_currency'])),
                 $event['transaction_hash'],
                 $event['mismatch'] === '' ? $note : $note . ' (' . $event['mismatch'] . ')',
             ];
-            $html .= '<tr><td>' . implode('</td><td>', array_map($escape, $cells)) . '</td></tr>';
+            // Without a break, a transaction hash is wider than the page.
+            $cell  = '<td style="overflow-wrap: anywhere">';
+            $html .= "<tr>$cell" . implode("</td>$cell", array_map($escape, $cells)) . '</td></tr>';
         }
 
         if (!$events) {
