@@ -70,8 +70,8 @@ final class VirtuemartShop implements ShopInterface
     public function update(Order $order, Decision $decision, Payment $payment, string $note): void
     {
         $status = match ($decision->action) {
-            Decision::PAY    => $this->method->status_paid,
-            Decision::HOLD   => $this->method->status_hold,
+            Decision::PAY  => $this->method->status_paid,
+            Decision::HOLD => $this->method->status_hold,
             Decision::CANCEL,
             Decision::FAIL   => $this->method->status_canceled,
             Decision::REFUND => $this->method->status_refunded,

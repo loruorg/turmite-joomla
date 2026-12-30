@@ -4,7 +4,7 @@
 require '/var/www/html/configuration.php';
 
 [, $shop, $port] = $argv;
-$config = new JConfig();
+$config          = new JConfig();
 [$host, $dbPort] = explode(':', $config->host);
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 $db = new mysqli($host, $config->user, $config->password, $config->db, (int) $dbPort);

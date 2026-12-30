@@ -34,6 +34,7 @@ function check(string $name, mixed $want, mixed $got): void
 
 foreach (json_decode((string) file_get_contents(__DIR__ . '/fixtures/signatures.json'), true, 512, JSON_THROW_ON_ERROR) as $case) {
     ['name' => $name, 'body' => $body, 'secret' => $secret, 'signature_v1' => $signature] = $case;
+
     $time = (int) $case['timestamp'];
     $zero = 'v1=' . str_repeat('0', 64);
     check("$name: signature", true, Signature::verify($body, (string) $time, $signature, $secret, $time));

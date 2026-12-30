@@ -73,8 +73,8 @@ final class HikashopShop implements ShopInterface
     public function update(Order $order, Decision $decision, Payment $payment, string $note): void
     {
         $status = match ($decision->action) {
-            Decision::PAY    => $this->params->verified_status,
-            Decision::HOLD   => $this->params->pending_status,
+            Decision::PAY  => $this->params->verified_status,
+            Decision::HOLD => $this->params->pending_status,
             Decision::CANCEL,
             Decision::FAIL   => $this->params->invalid_status,
             Decision::REFUND => $this->params->refunded_status,

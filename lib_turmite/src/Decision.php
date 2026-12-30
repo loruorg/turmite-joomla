@@ -99,11 +99,11 @@ final class Decision
 
         return match (true) {
             $payment->status === 'partially_paid' && !$wasPaid
-                => new self($state === self::STATE_HOLD ? self::NONE : self::HOLD, 'partial'),
-            $payment->status === 'refunded' && $state === self::STATE_HOLD  => new self(self::REFUND),
+                                                                             => new self($state === self::STATE_HOLD ? self::NONE : self::HOLD, 'partial'),
+            $payment->status === 'refunded' && $state === self::STATE_HOLD   => new self(self::REFUND),
             $payment->status === 'expired' && $state === self::STATE_WAITING => new self(self::CANCEL),
             $payment->status === 'failed' && $state === self::STATE_WAITING  => new self(self::FAIL),
-            default => new self(self::NONE),
+            default                                                          => new self(self::NONE),
         };
     }
 

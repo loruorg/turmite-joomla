@@ -56,10 +56,10 @@ class plgHikashoppaymentTurmite extends hikashopPaymentPlugin
     {
         $element->payment_name                     = Text::_('PLG_HIKASHOPPAYMENT_TURMITE_DEFAULT_NAME');
         $element->payment_description              = Text::_('PLG_HIKASHOPPAYMENT_TURMITE_DEFAULT_DESCRIPTION');
-        $element->payment_params->verified_status = 'confirmed';
-        $element->payment_params->pending_status  = 'pending';
-        $element->payment_params->invalid_status  = 'cancelled';
-        $element->payment_params->refunded_status = 'refunded';
+        $element->payment_params->verified_status  = 'confirmed';
+        $element->payment_params->pending_status   = 'pending';
+        $element->payment_params->invalid_status   = 'cancelled';
+        $element->payment_params->refunded_status  = 'refunded';
     }
 
     /**
