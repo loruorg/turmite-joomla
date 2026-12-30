@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag must match the version of each manifest
+        run: |
+          for manifest in pkg_turmite.xml lib_turmite/turmite.xml plg_*/turmite.xml; do
+            version=$(sed -n 's/.*<version>\(.*\)<\/version>.*/\1/p' "$manifest")
+            [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "$manifest has version $version, the tag is $GITHUB_REF_NAME." >&2; exit 1; }
+          done
+      - run: ./build.sh
+      - run: gh release create "$GITHUB_REF_NAME" dist/pkg_turmite.zip --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
