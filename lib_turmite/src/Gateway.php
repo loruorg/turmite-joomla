@@ -113,13 +113,7 @@ final class Gateway
             return null;
         }
 
-        $last = null;
-
-        foreach ($this->store->getEvents($order->id) as $event) {
-            $last = $event['status'];
-        }
-
-        return $last === 'partially_paid' || (int) $invoice['expires'] > time() + self::TIME_TO_PAY ? $invoice['invoice_url'] : null;
+        return $this->isPartiallyPaid($order->id) || (int) $invoice['expires'] > time() + self::TIME_TO_PAY ? $invoice['invoice_url'] : null;
     }
 
     /**
@@ -127,7 +121,9 @@ final class Gateway
      */
     public function isPartiallyPaid(int $orderId): bool
     {
+        // Updates can arrive in another order than Turmite made them.
         $events = $this->store->getEvents($orderId);
+        usort($events, static fn (array $a, array $b): int => strcmp($a['payment_updated'], $b['payment_updated']));
 
         return $events && end($events)['status'] === 'partially_paid';
     }

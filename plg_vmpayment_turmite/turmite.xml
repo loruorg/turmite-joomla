@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="plugin" group="vmpayment" method="upgrade">
-	<name>plg_vmpayment_turmite</name>
+	<name>Turmite Crypto Payments for VirtueMart</name>
 	<version>1.0.0</version>
 	<creationDate>2027-01</creationDate>
 	<author>Turmite</author>

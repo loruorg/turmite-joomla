@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="library" method="upgrade">
-	<name>LIB_TURMITE</name>
+	<name>Turmite library</name>
 	<libraryname>turmite</libraryname>
 	<version>1.0.0</version>
 	<creationDate>2027-01</creationDate>
