@@ -14,7 +14,7 @@ The plugins hold no keys and no funds. They send requests only to your Turmite s
 
 ## Install
 
-1. Download `pkg_turmite.zip` from the [latest release](https://github.com/loruorg/turmite-joomla/releases).
+1. Download `pkg_turmite.zip` from the [latest release](https://github.com/turmitehq/turmite-joomla/releases).
 2. In the Joomla administration, open System > Install > Extensions, and upload the zip. It installs one payment plugin for each shop and turns them on.
 3. Add the payment method:
    - HikaShop: Components > HikaShop > System > Payment methods > New > Turmite for HikaShop
@@ -55,4 +55,4 @@ Connect the shop to a Turmite server with `TURMITE_MODE=testnet` and pay an orde
 
 ## License
 
-[GNU GPL v2 or later](LICENSE). The source of the server is in [loruorg/turmite](https://github.com/loruorg/turmite).
+[GNU GPL v2 or later](LICENSE). The source of the server is in [turmitehq/turmite](https://github.com/turmitehq/turmite).

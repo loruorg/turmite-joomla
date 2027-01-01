@@ -7,9 +7,9 @@
 		<type>package</type>
 		<client>site</client>
 		<version>1.0.0</version>
-		<infourl title="Turmite">https://github.com/loruorg/turmite-joomla/releases/tag/v1.0.0</infourl>
+		<infourl title="Turmite">https://github.com/turmitehq/turmite-joomla/releases/tag/v1.0.0</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/loruorg/turmite-joomla/releases/download/v1.0.0/pkg_turmite.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/turmitehq/turmite-joomla/releases/download/v1.0.0/pkg_turmite.zip</downloadurl>
 		</downloads>
 		<sha256>d131c5dff69f3aa3555fe59cdd167810812572d20a5792559f262b950c452404</sha256>
 		<tags>

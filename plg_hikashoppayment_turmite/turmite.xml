@@ -20,7 +20,7 @@
 		<language tag="en-GB">en-GB/plg_hikashoppayment_turmite.sys.ini</language>
 	</languages>
 	<updateservers>
-		<server type="extension" name="Turmite">https://raw.githubusercontent.com/loruorg/turmite-joomla/main/updates/pkg_turmite.xml</server>
+		<server type="extension" name="Turmite">https://raw.githubusercontent.com/turmitehq/turmite-joomla/main/updates/pkg_turmite.xml</server>
 	</updateservers>
 	<config>
 		<fields name="params" addfieldpath="/components/com_hikashop/fields">
