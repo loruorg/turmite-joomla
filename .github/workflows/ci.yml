@@ -39,6 +39,7 @@ jobs:
           coverage: none
           tools: php-cs-fixer:3.95.33
       - run: php-cs-fixer check --diff
+      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
       - run: find . -name '*.xml' -not -path './dist/*' -print0 | xargs -0 xmllint --noout
 
   package:
